@@ -1,0 +1,13 @@
+# Python cache
+_pycache_/
+*.pyc
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# IDE files
+.idea/
+.vscode/

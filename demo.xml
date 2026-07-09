@@ -1,0 +1,13 @@
+<odoo>
+  <record id='demo_client' model='res.partner'>
+    <field name='name'>Demo Client</field>
+  </record>
+  <record id='demo_lawyer' model='res.partner'>
+    <field name='name'>Demo Lawyer</field>
+  </record>
+  <record id='demo_case' model='legal.case'>
+    <field name='client_id' ref='demo_client'/>
+    <field name='responsible_lawyer_id' ref='demo_lawyer'/>
+    <field name='fixed_fee_amount'>500</field>
+  </record>
+</odoo>

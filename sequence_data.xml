@@ -1,0 +1,8 @@
+<odoo>
+  <record id="sequence_legal_case" model="ir.sequence">
+    <field name="name">Legal Case</field>
+    <field name="code">legal.case</field>
+    <field name="prefix">CASE/</field>
+    <field name="padding">4</field>
+  </record>
+</odoo>

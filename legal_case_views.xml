@@ -1,0 +1,63 @@
+<odoo>
+  <!-- Legal Case List View -->
+  <record id="view_legal_case_list" model="ir.ui.view">
+    <field name="name">legal.case.list</field>
+    <field name="model">legal.case</field>
+    <field name="arch" type="xml">
+      <list string="Legal Cases">
+        <field name="name"/>
+        <field name="client_id"/>
+        <field name="responsible_lawyer_id"/>
+        <field name="stage"/>
+        <field name="fixed_fee_amount"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- Legal Case Form View -->
+  <record id="view_legal_case_form" model="ir.ui.view">
+    <field name="name">legal.case.form</field>
+    <field name="model">legal.case</field>
+    <field name="arch" type="xml">
+      <form string="Legal Case">
+        <header>
+          <button name="action_close_case" type="object" string="Close Case" class="btn-primary">
+            <attribute name="invisible">[('stage','=','closed')]</attribute>
+          </button>
+          <button name="action_create_invoice" type="object" string="Create Invoice">
+            <attribute name="invisible">[('fixed_fee_amount','=',False)]</attribute>
+          </button>
+          <field name="stage" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="client_id"/>
+            <field name="responsible_lawyer_id"/>
+            <field name="open_date"/>
+            <field name="close_date"/>
+          </group>
+          <group>
+            <field name="fixed_fee_amount"/>
+            <field name="currency_id"/>
+          </group>
+          <notebook>
+            <page string="Hearings">
+              <field name="hearing_ids">
+                <list editable="bottom">
+                  <field name="name"/>
+                  <field name="date_start"/>
+                  <field name="location"/>
+                  <field name="status"/>
+                </list>
+              </field>
+            </page>
+            <page string="Chatter">
+              <field name="message_ids" widget="mail_thread"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>
